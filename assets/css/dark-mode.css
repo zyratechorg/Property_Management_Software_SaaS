@@ -42,3 +42,8 @@
 [data-theme="dark"] .navbar {
     background: #000000 !important;
 }
+
+[data-theme="dark"] .comparison-table th {
+    background: rgba(79, 70, 229, 0.15);
+    color: var(--text-dark);
+}

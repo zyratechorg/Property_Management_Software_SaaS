@@ -32,11 +32,13 @@
         }
         .sidebar.collapsed { width: 80px; }
         .sidebar-header {
-            padding: 1.5rem;
+            height: 70px;
+            padding: 0 1.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             border-bottom: 1px solid var(--border-color);
+            box-sizing: border-box;
         }
         .sidebar.collapsed .sidebar-header .logo-text,
         .sidebar.collapsed .sidebar-menu span { display: none; }
@@ -255,6 +257,11 @@
             #sidebar-close { display: block; }
         }
         @media (max-width: 768px) {
+            .topbar { padding: 0 1rem; }
+            .topbar h3 { display: none; }
+            .user-profile-text { display: none; }
+            .topbar-right { gap: 0.5rem !important; }
+            
             .content-area {
                 padding: 1rem !important;
                 overflow-x: hidden;
@@ -309,22 +316,6 @@
         </ul>
         
         <div class="sidebar-footer">
-            <!-- Profile -->
-            <div class="user-profile mb-3" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; border-radius: var(--radius-md); background: rgba(0,0,0,0.03);">
-                <div class="user-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">JD</div>
-                <div class="user-profile-text" style="display: flex; flex-direction: column;">
-                    <span style="font-weight: 500; font-size: 0.875rem;">John Doe</span>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">Admin</span>
-                </div>
-            </div>
-            
-            <!-- Theme & RTL Toggles -->
-            <div class="d-flex mb-3" style="gap: 1rem; justify-content: center;">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" style="background: rgba(0,0,0,0.05); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fas fa-moon"></i></button>
-                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL" style="background: rgba(0,0,0,0.05); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fas fa-exchange-alt"></i></button>
-            </div>
-
-            <!-- Logout -->
             <a href="index.html" class="logout-btn">
                 <i class="fas fa-sign-out-alt"></i> <span>Log Out</span>
             </a>
@@ -341,7 +332,20 @@
                 <h3 style="margin: 0; margin-left: 1rem; font-size: 1.25rem;">Welcome</h3>
             </div>
             
-            <!-- Items moved to sidebar -->
+            <div class="topbar-right">
+                <div style="display: flex; align-items: center;">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" style="background: rgba(0,0,0,0.05); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 8px;"><i class="fas fa-moon"></i></button>
+                    <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL" style="background: rgba(0,0,0,0.05); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fas fa-exchange-alt"></i></button>
+                </div>
+                
+                <div class="user-profile" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; border-radius: var(--radius-md); background: rgba(0,0,0,0.03);">
+                    <div class="user-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">JD</div>
+                    <div class="user-profile-text" style="display: flex; flex-direction: column;">
+                        <span style="font-weight: 500; font-size: 0.875rem; line-height: 1.2;">John Doe</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.2;">Admin</span>
+                    </div>
+                </div>
+            </div>
         </header>
         
         <!-- Content Area -->
